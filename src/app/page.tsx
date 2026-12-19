@@ -14,7 +14,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="bg-grid absolute inset-0" aria-hidden="true" />
+        <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-20 pb-24 md:grid-cols-[1.3fr_1fr] md:pt-28">
           <div className="flex flex-col gap-6">
             <p className="rise font-mono text-sm text-link">&lt;hola mundo /&gt;</p>
@@ -133,14 +133,14 @@ export default function Home() {
       {/* Contacto */}
       <section id="contacto" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-28">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-brand px-8 py-14 text-white md:px-14">
-          <div className="absolute -right-10 -bottom-16 w-72 opacity-15" aria-hidden="true">
+          <div className="pointer-events-none absolute -right-10 -bottom-16 w-72 opacity-15" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/isotipo-blanco.svg" alt="" className="w-full" />
           </div>
           <p className="font-mono text-sm text-white/90">&lt;contacto /&gt;</p>
           <h2 className="mt-3 max-w-xl text-3xl font-bold md:text-4xl">¿Tenés un proyecto en mente?</h2>
           <p className="mt-3 max-w-xl text-white/90">Contanos qué querés construir y te respondemos con una propuesta.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="relative z-10 mt-8 flex flex-wrap gap-3">
             {site.links.email && (
               <a href={`mailto:${site.links.email}`} className="rounded-md bg-white px-5 py-3 font-semibold text-navy">
                 Escribinos

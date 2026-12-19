@@ -7,8 +7,8 @@ export function ProjectCover({ project, large = false }: { project: Project; lar
       aria-hidden="true"
       className={`relative overflow-hidden rounded-lg border border-line bg-surface-2 ${large ? "aspect-[16/7]" : "aspect-[16/9]"}`}
     >
-      <div className="bg-grid absolute inset-0 opacity-70" />
-      <div className="absolute -right-6 -bottom-8 w-2/5 opacity-[0.07]">
+      <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
+      <div className="pointer-events-none absolute -right-6 -bottom-8 w-2/5 opacity-[0.07]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/isotipo-cyan.svg" alt="" className="w-full" />
       </div>
