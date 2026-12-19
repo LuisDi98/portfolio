@@ -13,7 +13,7 @@ export const site = {
     githubOrg: "https://github.com/Forkode-team",
     githubPersonal: "https://github.com/LuisDi98",
     /** Completar: correo de contacto público. Vacío = no se muestra. */
-    email: "",
+    email: "forkodecr@gmail.com",
     /** Completar: URL de LinkedIn. Vacío = no se muestra. */
     linkedin: "",
   },
