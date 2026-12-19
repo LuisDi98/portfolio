@@ -15,7 +15,7 @@ export const site = {
     /** Completar: correo de contacto público. Vacío = no se muestra. */
     email: "forkodecr@gmail.com",
     /** Completar: URL de LinkedIn. Vacío = no se muestra. */
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/luisdi98",
   },
   stack: {
     Frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vue", "Chakra UI"],
