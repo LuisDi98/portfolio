@@ -22,6 +22,15 @@ export type Project = {
   year: string;
   /** Dos letras para la portada generada. */
   monogram: string;
+  /**
+   * Capturas reales del demo para la portada, guardadas en public/projects/<slug>/.
+   * `desktop` es una captura larga (1200 px de ancho) que se recorre al pasar el mouse.
+   */
+  preview?: {
+    desktop: { src: string; width: number; height: number };
+    mobile?: { src: string; width: number; height: number };
+    alt: string;
+  };
   caseStudy?: {
     context: string;
     features: string[];
@@ -41,6 +50,11 @@ export const projects: Project[] = [
     featured: true,
     year: "2026",
     monogram: "VC",
+    preview: {
+      desktop: { src: "/projects/votometro-cr/desktop.webp", width: 1200, height: 1211 },
+      mobile: { src: "/projects/votometro-cr/mobile.webp", width: 390, height: 770 },
+      alt: "Página de inicio del Votómetro CR 2026: título, botón para empezar el quiz y los 20 partidos participantes.",
+    },
     caseStudy: {
       context:
         "Los planes de gobierno son largos y difíciles de comparar. El Votómetro los resume en 30 preguntas sobre economía, seguridad, ambiente, salud y otros temas.",
@@ -64,6 +78,11 @@ export const projects: Project[] = [
     featured: true,
     year: "2025",
     monogram: "CV",
+    preview: {
+      desktop: { src: "/projects/configurador-vivienda/desktop.webp", width: 1200, height: 1249 },
+      mobile: { src: "/projects/configurador-vivienda/mobile.webp", width: 390, height: 770 },
+      alt: "Página de inicio del configurador de vivienda Lumen Residencial con la ilustración de una casa y los tres modelos disponibles.",
+    },
     caseStudy: {
       context:
         "Cada comprador personaliza su casa antes de firmar. La plataforma lleva ese proceso a la web, del modelo al contrato.",
@@ -134,6 +153,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2026",
     monogram: "DC",
+    preview: {
+      desktop: { src: "/projects/diabetes-care/desktop.webp", width: 1200, height: 756 },
+      mobile: { src: "/projects/diabetes-care/mobile.webp", width: 390, height: 770 },
+      alt: "Pantalla de carga del panel de Diabetes Care, donde se sube el reporte AGP en PDF.",
+    },
   },
   {
     slug: "staking-dapp",
@@ -157,6 +181,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2025",
     monogram: "FK",
+    preview: {
+      desktop: { src: "/projects/forkode-landing/desktop.webp", width: 1200, height: 1418 },
+      mobile: { src: "/projects/forkode-landing/mobile.webp", width: 390, height: 770 },
+      alt: "Landing de ForKode con el titular sobre talento universitario y las secciones de identidad y valores.",
+    },
   },
 ];
 

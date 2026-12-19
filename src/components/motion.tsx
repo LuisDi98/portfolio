@@ -86,6 +86,13 @@ function revealBatch(els: HTMLElement[]) {
       markShown(pops);
       animate(pops, { opacity: [0, 1], scale: [0.85, 1], duration: 500, ease: "outBack(1.6)", delay: stagger(35, { start: base + 250 }) });
     }
+    // Portadas con capturas: la ventana sube y el teléfono entra con un leve giro.
+    el.querySelectorAll("[data-preview-frame]").forEach((f) =>
+      animate(f, { y: [48, 0], opacity: [0, 1], duration: 900, ease: EASE, delay: base + 150 }),
+    );
+    el.querySelectorAll("[data-preview-phone]").forEach((ph) =>
+      animate(ph, { y: [70, 0], rotate: [10, 0], opacity: [0, 1], duration: 1000, ease: "outBack(1.3)", delay: base + 320 }),
+    );
     // Líneas de circuito: se dibujan hasta el punto.
     const draws = el.matches("[data-draw]") ? [el] : Array.from(el.querySelectorAll<HTMLElement>("[data-draw]"));
     if (draws.length) {
@@ -93,6 +100,17 @@ function revealBatch(els: HTMLElement[]) {
       animate(draws, { clipPath: ["inset(-6px 100% -6px 0%)", "inset(-6px -5% -6px 0%)"], duration: 1100, ease: "inOut(3)", delay: base + 200 });
     }
   });
+}
+
+/** Distancia que la captura larga puede recorrer dentro de su ventana. */
+function previewParts(preview: Element) {
+  const shot = preview.querySelector<HTMLElement>("[data-preview-shot]");
+  const viewport = preview.querySelector<HTMLElement>("[data-preview-viewport]");
+  const phone = preview.querySelector<HTMLElement>("[data-preview-phone]");
+  const distance = () => (shot && viewport ? Math.max(0, shot.offsetHeight - viewport.clientHeight) : 0);
+  // Unos 4 ms por píxel: lento para leerse, sin hacerse eterno.
+  const duration = (d: number) => Math.min(4500, Math.max(1200, d * 4));
+  return { shot, phone, distance, duration };
 }
 
 /** Animaciones en bucle que solo corren mientras se ven (ahorra batería en móvil). */
@@ -119,6 +137,7 @@ export function Motion() {
       mediaQueries: {
         reduce: "(prefers-reduced-motion: reduce)",
         fine: "(hover: hover) and (pointer: fine)",
+        touch: "(hover: none)",
       },
     }).add((self) => {
       const cleanups: (() => void)[] = [];
@@ -213,6 +232,66 @@ export function Motion() {
             card.removeEventListener("pointerleave", leave);
           });
         });
+      }
+
+      // 6. Portadas con capturas del demo.
+      const previews = Array.from(document.querySelectorAll<HTMLElement>("[data-preview]"));
+      if (previews.length && self.matches.fine) {
+        // Con mouse: al pasar por encima, la captura recorre la página; el teléfono sigue al puntero.
+        previews.forEach((preview) => {
+          const host = preview.closest<HTMLElement>("[data-card]") ?? preview;
+          const { shot, phone, distance, duration } = previewParts(preview);
+          if (!shot) return;
+          const tilt = phone ? createAnimatable(phone, { x: 700, y: 700, rotate: 700, ease: "out(3)" }) : null;
+          const enter = () => {
+            const d = distance();
+            if (d > 8) animate(shot, { y: -d, duration: duration(d), ease: "inOutSine" });
+          };
+          const move = (e: PointerEvent) => {
+            if (!tilt) return;
+            const r = host.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            tilt.x(nx * -14);
+            tilt.y(ny * -10 - 6);
+            tilt.rotate(nx * 5);
+          };
+          const leave = () => {
+            animate(shot, { y: 0, duration: 800, ease: EASE });
+            if (tilt) {
+              tilt.x(0);
+              tilt.y(0);
+              tilt.rotate(0);
+            }
+          };
+          host.addEventListener("pointerenter", enter);
+          host.addEventListener("pointermove", move);
+          host.addEventListener("pointerleave", leave);
+          cleanups.push(() => {
+            host.removeEventListener("pointerenter", enter);
+            host.removeEventListener("pointermove", move);
+            host.removeEventListener("pointerleave", leave);
+          });
+        });
+      } else if (previews.length && self.matches.touch) {
+        // En pantallas táctiles no hay hover: la captura se recorre una vez cuando la portada se ve completa.
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              io.unobserve(e.target);
+              const { shot, distance, duration } = previewParts(e.target);
+              const d = distance();
+              if (!shot || d <= 8) continue;
+              createTimeline({ defaults: { ease: "inOutSine" } })
+                .add(shot, { y: -d, duration: duration(d) * 1.2, delay: 700 })
+                .add(shot, { y: 0, duration: 900, ease: EASE }, "+=700");
+            }
+          },
+          { threshold: 0.75 },
+        );
+        previews.forEach((p) => io.observe(p));
+        cleanups.push(() => io.disconnect());
       }
 
       return () => cleanups.forEach((fn) => fn());

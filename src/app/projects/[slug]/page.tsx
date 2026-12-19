@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <div className="mt-8" data-reveal>
-        <ProjectCover project={project} large />
+        <ProjectCover project={project} large decorative={false} />
       </div>
 
       <dl className="mt-8 grid gap-6 rounded-xl border border-line bg-surface p-6 sm:grid-cols-3" data-reveal>
