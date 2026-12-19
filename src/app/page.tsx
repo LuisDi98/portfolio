@@ -114,9 +114,7 @@ export default function Home() {
         <div className="mt-3 grid items-center gap-10 md:grid-cols-[1fr_1.4fr]">
           <div className="rounded-xl border border-line bg-surface p-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-full-oscuro.svg" alt="ForKode" className="only-dark mx-auto w-48" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/isotipo-cyan.svg" alt="ForKode" className="only-light mx-auto w-40" />
+            <img src="/brand/isotipo-cyan.svg" alt="ForKode" className="mx-auto w-40" />
           </div>
           <div className="flex flex-col gap-4">
             <h2 className="text-3xl font-bold md:text-4xl">
