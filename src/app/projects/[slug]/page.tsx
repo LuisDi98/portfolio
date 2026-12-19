@@ -40,11 +40,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <p className="mt-4 text-xl text-fg-muted">{project.tagline}</p>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8" data-reveal>
         <ProjectCover project={project} large />
       </div>
 
-      <dl className="mt-8 grid gap-6 rounded-xl border border-line bg-surface p-6 sm:grid-cols-3">
+      <dl className="mt-8 grid gap-6 rounded-xl border border-line bg-surface p-6 sm:grid-cols-3" data-reveal>
         <div>
           <dt className="font-mono text-xs text-fg-muted">Año</dt>
           <dd className="mt-1 font-semibold">{project.year}</dd>
@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <dt className="font-mono text-xs text-fg-muted">Stack</dt>
           <dd className="mt-2 flex flex-wrap gap-1.5">
             {project.stack.map((s) => (
-              <span key={s} className="rounded border border-line px-2 py-0.5 font-mono text-xs">
+              <span key={s} className="rounded border border-line px-2 py-0.5 font-mono text-xs" data-pop>
                 {s}
               </span>
             ))}
@@ -78,14 +78,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.demoNote && <p className="mt-3 text-sm text-fg-muted italic">{project.demoNote}</p>}
       </div>
 
-      <section className="mt-14">
+      <section className="mt-14" data-reveal>
         <h2 className="text-2xl font-bold">Qué es</h2>
         <p className="mt-3 text-fg-muted">{project.summary}</p>
       </section>
 
       {project.caseStudy && (
         <>
-          <section className="mt-10">
+          <section className="mt-10" data-reveal>
             <h2 className="text-2xl font-bold">Contexto</h2>
             <p className="mt-3 text-fg-muted">{project.caseStudy.context}</p>
           </section>
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2 className="text-2xl font-bold">
               Qué <span className="text-accent">hace</span>
             </h2>
-            <ol className="mt-6 flex flex-col gap-5">
+            <ol className="mt-6 flex flex-col gap-5" data-reveal-group>
               {project.caseStudy.features.map((f, i) => (
                 <li key={f} className="flex gap-4">
                   <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-accent font-mono text-xs text-link">
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </>
       )}
 
-      <div className="circuit mt-16" aria-hidden="true" />
+      <div className="circuit mt-16" aria-hidden="true" data-draw />
       <Link
         href={`/projects/${next.slug}`}
         className="mt-6 flex items-center justify-between rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/60"

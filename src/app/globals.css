@@ -147,6 +147,48 @@ h4 {
   animation: fox-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Halo del zorro, fijo (antes lo ponía la animación CSS). */
+.fox-glow {
+  filter: drop-shadow(0 0 40px var(--glow));
+}
+
+/* Máscara para el titular palabra por palabra. El relleno deja espacio a tildes y descendentes. */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0 0.12em;
+  margin: -0.06em 0 -0.12em;
+}
+.word-mask > span {
+  display: inline-block;
+}
+
+/* Estados iniciales para anime.js. Solo aplican con la clase `motion`, que el script del <head>
+   pone únicamente si no hay movimiento reducido y JavaScript corre. Sin ella, todo se ve. */
+.motion .rise,
+.motion .fox-in {
+  animation: none;
+}
+.motion [data-hero-tag]:not([data-shown]),
+.motion [data-hero-fade]:not([data-shown]),
+.motion [data-hero-fox]:not([data-shown]),
+.motion [data-reveal]:not([data-shown]),
+.motion [data-reveal-group] > :not([data-shown]),
+.motion [data-pop]:not([data-shown]) {
+  opacity: 0;
+}
+.motion [data-word]:not([data-shown]) {
+  transform: translateY(110%);
+}
+.motion [data-hero-underline]:not([data-shown]) {
+  transform: scaleX(0);
+}
+.motion [data-hero-circuit]:not([data-shown]),
+.motion [data-draw]:not([data-shown]) {
+  clip-path: inset(-6px 100% -6px 0%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

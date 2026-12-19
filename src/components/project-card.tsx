@@ -10,7 +10,8 @@ export async function ProjectCard({ project, className = "" }: { project: Projec
 
   return (
     <article
-      className={`group flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 transition-all duration-200 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_40px_var(--glow)] ${className}`}
+      data-card
+      className={`group flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 transition-[translate,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_40px_var(--glow)] ${className}`}
     >
       <Link href={`/projects/${project.slug}`} tabIndex={-1} aria-hidden="true">
         <ProjectCover project={project} />

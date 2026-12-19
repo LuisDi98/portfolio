@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { CommandPalette } from "@/components/command-palette";
+import { Motion } from "@/components/motion";
 import { site } from "@/data/site";
 
 const plexSans = IBM_Plex_Sans({
@@ -34,6 +35,10 @@ export const viewport: Viewport = {
 // Aplica el tema guardado antes de pintar, para que no parpadee.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
+// Activa las animaciones antes de pintar, salvo con movimiento reducido. Si el JavaScript del sitio
+// no llega a cargar en 2,5 s, quita la clase para que nada quede oculto.
+const motionScript = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("motion");setTimeout(function(){if(!window.__fkMotion)d.classList.remove("motion")},2500)}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -42,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + motionScript }} />
       </head>
       <body className="min-h-screen bg-bg text-fg">
         <a
@@ -55,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenido">{children}</main>
         <Footer />
         <CommandPalette />
+        <Motion />
       </body>
     </html>
   );

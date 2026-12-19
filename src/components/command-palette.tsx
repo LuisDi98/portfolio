@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { animate, stagger } from "animejs";
+import { reducedMotion } from "./motion";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -57,6 +59,8 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const items = useMemo(buildItems, []);
 
   const results = useMemo(() => {
@@ -88,6 +92,13 @@ export function CommandPalette() {
       setQuery("");
       setActive(0);
       requestAnimationFrame(() => inputRef.current?.focus());
+      // Entrada: el fondo se oscurece y el panel cae apenas, con los resultados en cascada.
+      if (!reducedMotion() && backdropRef.current && panelRef.current) {
+        animate(backdropRef.current, { opacity: [0, 1], duration: 200, ease: "out(2)" });
+        animate(panelRef.current, { opacity: [0, 1], y: [-12, 0], scale: [0.97, 1], duration: 380, ease: "out(4)" });
+        const rows = panelRef.current.querySelectorAll("[role=option]");
+        if (rows.length) animate(rows, { opacity: [0, 1], x: [-6, 0], duration: 300, ease: "out(3)", delay: stagger(18, { start: 80 }) });
+      }
     }
   }, [open]);
 
@@ -116,8 +127,13 @@ export function CommandPalette() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/70 px-4 pt-[15vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
+    <div
+      ref={backdropRef}
+      className="fixed inset-0 z-50 flex items-start justify-center bg-navy/70 px-4 pt-[15vh] backdrop-blur-sm"
+      onClick={() => setOpen(false)}
+    >
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label="Búsqueda rápida"
