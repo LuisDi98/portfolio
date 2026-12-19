@@ -1,0 +1,26 @@
+export const site = {
+  name: "ForKode",
+  slogan: "Innovación fresca, resultados profesionales",
+  description:
+    "ForKode es un estudio fullstack con foco en UI/UX: diseñamos interfaces claras y las llevamos a producción.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://forkode-forkodes-projects.vercel.app",
+  founder: {
+    name: "Luis Diego Mora",
+    role: "Fundador e ingeniero fullstack",
+    github: "https://github.com/LuisDi98",
+  },
+  links: {
+    githubOrg: "https://github.com/Forkode-team",
+    githubPersonal: "https://github.com/LuisDi98",
+    /** Completar: correo de contacto público. Vacío = no se muestra. */
+    email: "",
+    /** Completar: URL de LinkedIn. Vacío = no se muestra. */
+    linkedin: "",
+  },
+  stack: {
+    Frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vue", "Chakra UI"],
+    Backend: ["Node.js", "Prisma", "MySQL", "MongoDB", "Python", "Go"],
+    "Web3": ["Starknet", "Cairo", "Solidity", "Hardhat"],
+    "Infra y datos": ["Vercel", "Snowflake", "Git"],
+  } as Record<string, string[]>,
+};

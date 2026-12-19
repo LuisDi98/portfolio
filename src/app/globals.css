@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* Paleta del Brand Kit ForKode. Los tonos "surface" son derivados del navy (no están en el kit). */
+:root {
+  --navy: #0e1d29;
+  --brand: #1172a1;
+  --accent: #02c2e2;
+  --muted: #c1c2c3;
+
+  --bg: #0e1d29;
+  --surface: #13263a;
+  --surface-2: #1a3349;
+  --fg: #ffffff;
+  --fg-muted: #c1c2c3;
+  --line: rgb(193 194 195 / 0.14);
+  --link: #02c2e2; /* 8.0:1 sobre navy */
+  --glow: rgb(2 194 226 / 0.18);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f3f6f8;
+  --surface-2: #e7eef3;
+  --fg: #0e1d29;
+  --fg-muted: #3b4b58;
+  --line: rgb(14 29 41 / 0.12);
+  --link: #1172a1; /* 5.3:1 sobre blanco; el cyan queda solo como adorno */
+  --glow: rgb(17 114 161 / 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--navy);
+}
+
+/* Foco visible en cyan de 2 px (principio 7). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Fondo con grilla fina tipo plano técnico. */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Línea de circuito: trazo fino que termina en un punto, como los bigotes del zorro (principio 4). */
+.circuit {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 20%, var(--accent) 100%);
+}
+.circuit::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* Entradas suaves (principio 6). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-1 {
+  animation-delay: 0.08s;
+}
+.rise-2 {
+  animation-delay: 0.16s;
+}
+.rise-3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes fox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: drop-shadow(0 0 40px var(--glow));
+  }
+}
+.fox-in {
+  animation: fox-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Logos según tema. */
+.only-light {
+  display: none;
+}
+[data-theme="light"] .only-light {
+  display: block;
+}
+[data-theme="light"] .only-dark {
+  display: none;
+}
