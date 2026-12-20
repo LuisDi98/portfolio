@@ -18,7 +18,16 @@ export type Project = {
   demo?: string;
   /** Texto corto que acompaña a la demo. */
   demoNote?: string;
+  /** Destacado en la portada. Ver la regla en el plan de ranking. */
   featured: boolean;
+  /** Puesto en el ranking: 1 es el más importante. Ordena todas las listas. */
+  rank: number;
+  /** Oculto en todo el sitio, por ejemplo si el repo todavía no tiene código. */
+  hidden?: boolean;
+  /** Cuando no hay demo: "pending" muestra "Demo en camino" en vez de "Sin demo pública". */
+  demoStatus?: "pending";
+  /** Otros repos del mismo proyecto, por ejemplo la versión web de una app de escritorio. */
+  extraRepos?: { label: string; repo: string }[];
   year: string;
   /** Dos letras para la portada generada. */
   monogram: string;
@@ -37,7 +46,7 @@ export type Project = {
   };
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "votometro-cr",
     title: "Votómetro CR 2026",
@@ -48,6 +57,7 @@ export const projects: Project[] = [
     repo: "LuisDi98/ticometro_cr",
     demo: "https://ticometro-cr.vercel.app",
     featured: true,
+    rank: 2,
     year: "2026",
     monogram: "VC",
     preview: {
@@ -76,6 +86,7 @@ export const projects: Project[] = [
     demo: "https://lumen-residencial-forkodes-projects.vercel.app",
     demoNote: "La demo usa una marca ficticia, Lumen Residencial: el proyecto real es de un cliente.",
     featured: true,
+    rank: 1,
     year: "2025",
     monogram: "CV",
     preview: {
@@ -103,6 +114,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Starknet", "Cairo", "Scaffold-Stark"],
     repo: "ArkXpense/ArkXpense-v1",
     featured: true,
+    rank: 5,
+    demoStatus: "pending",
     year: "2025",
     monogram: "AX",
     caseStudy: {
@@ -120,10 +133,13 @@ export const projects: Project[] = [
     title: "SupplyTech",
     tagline: "Automatización de la cadena de suministro para una empresa de alimentos.",
     summary:
-      "Aplicación de escritorio en Qt/QML con Python que automatiza procesos de la cadena de suministro de Puratos.",
-    stack: ["Python", "Qt / QML"],
+      "Automatiza procesos de la cadena de suministro de Puratos. Empezó como app de escritorio en Qt/QML con Python y tiene una segunda versión en Next.js con Tauri, con mapas de rutas, tablas y exportación a Excel y PDF.",
+    stack: ["Python", "Qt / QML", "Next.js", "Tauri", "Redux", "Leaflet"],
     repo: "LuisDi98/SupplyTech",
-    featured: true,
+    featured: false,
+    rank: 3,
+    demoStatus: "pending",
+    extraRepos: [{ label: "Versión web y escritorio", repo: "LuisDi98/SupplyTechApp" }],
     year: "2024",
     monogram: "ST",
     caseStudy: {
@@ -139,6 +155,8 @@ export const projects: Project[] = [
     stack: ["Web"],
     repo: "Forkode-team/vinculo_sano",
     featured: false,
+    rank: 11,
+    hidden: true,
     year: "2026",
     monogram: "VS",
   },
@@ -150,7 +168,8 @@ export const projects: Project[] = [
     stack: ["HTML", "JavaScript"],
     repo: "Forkode-team/diabetes_care",
     demo: "https://forkode-team.github.io/diabetes_care/",
-    featured: false,
+    featured: true,
+    rank: 7,
     year: "2026",
     monogram: "DC",
     preview: {
@@ -167,6 +186,8 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Solidity"],
     repo: "LuisDi98/Staking_DApp",
     featured: false,
+    rank: 9,
+    demoStatus: "pending",
     year: "2024",
     monogram: "SD",
   },
@@ -179,6 +200,7 @@ export const projects: Project[] = [
     repo: "Forkode-team/forkode-team.github.io",
     demo: "https://forkode-team.github.io",
     featured: false,
+    rank: 10,
     year: "2025",
     monogram: "FK",
     preview: {
@@ -187,7 +209,51 @@ export const projects: Project[] = [
       alt: "Landing de ForKode con el titular sobre talento universitario y las secciones de identidad y valores.",
     },
   },
+  {
+    slug: "uschedule",
+    title: "USchedule",
+    tagline: "Armar los horarios de un semestre y ver los choques antes de publicarlos.",
+    summary:
+      "Aplicación web para planificar horarios de cursos por semestre: se cargan los datos desde Excel, se registran las preferencias de los profesores y la app muestra los conflictos de horario.",
+    stack: ["Next.js", "TypeScript", "Material UI", "SQL Server", "Azure"],
+    repo: "LuisDi98/Next_USchedule",
+    demoStatus: "pending",
+    featured: false,
+    rank: 4,
+    year: "2023",
+    monogram: "US",
+  },
+  {
+    slug: "scaret",
+    title: "SCARET",
+    tagline: "Control automático de ventiladores con Raspberry Pi y un panel de datos.",
+    summary:
+      "Trabajo final de graduación: lee sensores de temperatura y humedad, ajusta los ventiladores con un control PID, guarda el historial y lo muestra en un panel, con avisos por correo.",
+    stack: ["Python", "Dash", "Raspberry Pi", "Control PID"],
+    repo: "LuisDi98/TFG_SCARET",
+    demoStatus: "pending",
+    featured: false,
+    rank: 6,
+    year: "2025",
+    monogram: "SC",
+  },
+  {
+    slug: "cinepolis",
+    title: "Cinépolis",
+    tagline: "API para un cine: cartelera, comida, usuarios y compras con factura.",
+    summary:
+      "Backend en Express con TypeScript para la venta de un cine: películas, comida, usuarios con sesión y JWT, y compras que generan una factura en PDF y la envían por correo.",
+    stack: ["TypeScript", "Express", "MongoDB", "PostgreSQL", "JWT"],
+    repo: "LuisDi98/heroku-cinepolis",
+    featured: false,
+    rank: 8,
+    year: "2022",
+    monogram: "CI",
+  },
 ];
+
+/** Proyectos visibles, ordenados por ranking. */
+export const projects: Project[] = allProjects.filter((p) => !p.hidden).sort((a, b) => a.rank - b.rank);
 
 export const featuredProjects = projects.filter((p) => p.featured);
 
