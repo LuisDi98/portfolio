@@ -146,6 +146,11 @@ const allProjects: Project[] = [
     ],
     year: "2024",
     monogram: "ST",
+    preview: {
+      desktop: { src: "/projects/supplytech/desktop.webp", width: 1200, height: 760 },
+      mobile: { src: "/projects/supplytech/mobile.webp", width: 390, height: 770 },
+      alt: "Demo AutoSupplyTech: mapa oscuro con la ruta San José Centro a medio recorrido, paradas entregadas con check y el panel con hora, avance y lista de paradas.",
+    },
     caseStudy: {
       context: "Automatización de procesos de cadena de suministro para Puratos.",
       features: ["App de escritorio con interfaz en QML.", "Lógica en Python."],
