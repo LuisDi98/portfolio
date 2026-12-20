@@ -79,9 +79,9 @@ export const projects: Project[] = [
     year: "2025",
     monogram: "CV",
     preview: {
-      desktop: { src: "/projects/configurador-vivienda/desktop.webp", width: 1200, height: 1249 },
+      desktop: { src: "/projects/configurador-vivienda/desktop.webp", width: 1200, height: 1425 },
       mobile: { src: "/projects/configurador-vivienda/mobile.webp", width: 390, height: 770 },
-      alt: "Página de inicio del configurador de vivienda Lumen Residencial con la ilustración de una casa y los tres modelos disponibles.",
+      alt: "Página de inicio del configurador de vivienda Lumen Residencial: fachada del modelo dibujada como plano con medidas, cifras del proyecto y la lista de modelos.",
     },
     caseStudy: {
       context:
