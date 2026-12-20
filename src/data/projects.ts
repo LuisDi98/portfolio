@@ -133,17 +133,13 @@ const allProjects: Project[] = [
     title: "SupplyTech",
     tagline: "Automatización de la cadena de suministro para una empresa de alimentos.",
     summary:
-      "Automatiza procesos de la cadena de suministro de Puratos. Empezó como app de escritorio en Qt/QML con Python y tiene una segunda versión en Next.js con Tauri, con mapas de rutas, tablas y exportación a Excel y PDF.",
+      "Automatiza procesos de la cadena de suministro de una empresa de alimentos. Empezó como app de escritorio en Qt/QML con Python y tiene una segunda versión en Next.js con Tauri, con mapas de rutas, tablas y exportación a Excel y PDF.",
     stack: ["Next.js", "TypeScript", "Redux", "Leaflet", "anime.js", "Python", "Qt / QML", "Tauri"],
-    repo: "LuisDi98/SupplyTech",
+    repo: "LuisDi98/autosupplytech",
     demo: "https://autosupplytech.vercel.app",
-    demoNote: "Demo AutoSupplyTech con datos sintéticos de una distribuidora ficticia.",
+    demoNote: "La demo usa datos ficticios: el proyecto real es de un cliente y, por exclusividad, solo puedo mostrar esta versión de demostración.",
     featured: true,
     rank: 1,
-    extraRepos: [
-      { label: "Código de la demo", repo: "LuisDi98/autosupplytech" },
-      { label: "Versión web y escritorio", repo: "LuisDi98/SupplyTechApp" },
-    ],
     year: "2024",
     monogram: "ST",
     preview: {
@@ -152,7 +148,7 @@ const allProjects: Project[] = [
       alt: "Demo AutoSupplyTech: mapa oscuro con la ruta San José Centro a medio recorrido, paradas entregadas con check y el panel con hora, avance y lista de paradas.",
     },
     caseStudy: {
-      context: "Automatización de procesos de cadena de suministro para Puratos.",
+      context: "Automatización de procesos de cadena de suministro para un cliente real. Por exclusividad, el código y los datos del cliente no son públicos; la demo AutoSupplyTech usa una distribuidora ficticia.",
       features: ["App de escritorio con interfaz en QML.", "Lógica en Python."],
     },
   },
