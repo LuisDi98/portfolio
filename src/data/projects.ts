@@ -136,7 +136,7 @@ const allProjects: Project[] = [
       "Automatiza procesos de la cadena de suministro de Puratos. Empezó como app de escritorio en Qt/QML con Python y tiene una segunda versión en Next.js con Tauri, con mapas de rutas, tablas y exportación a Excel y PDF.",
     stack: ["Next.js", "TypeScript", "Redux", "Leaflet", "anime.js", "Python", "Qt / QML", "Tauri"],
     repo: "LuisDi98/SupplyTech",
-    demo: "https://autosupplytech-forkodes-projects.vercel.app",
+    demo: "https://autosupplytech.vercel.app",
     demoNote: "Demo AutoSupplyTech con datos sintéticos de una distribuidora ficticia.",
     featured: true,
     rank: 3,
