@@ -5,8 +5,11 @@ import { SectionLabel } from "@/components/section-label";
 import { allStacks, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Proyectos",
-  description: "Todos los proyectos de ForKode, con su demo y su código en GitHub.",
+  title: "Proyectos: demos en Next.js, dashboards y apps web",
+  description:
+    "Todos los proyectos de ForKode, un estudio de desarrollo web y diseño UI/UX en Costa Rica, con su demo en vivo y su código en GitHub.",
+  alternates: { canonical: "/projects" },
+  openGraph: { url: "/projects", title: "Proyectos de ForKode", type: "website", locale: "es_CR", siteName: "ForKode" },
 };
 
 export const revalidate = 86400;

@@ -6,6 +6,7 @@ import { ProjectLinks } from "@/components/project-links";
 import { SectionLabel } from "@/components/section-label";
 import { getProject, projects } from "@/data/projects";
 import { formatPushed, getRepoStats } from "@/lib/github";
+import { JsonLd, projectLd } from "@/components/json-ld";
 
 export const revalidate = 86400;
 
@@ -17,7 +18,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.tagline };
+  const description = clip(project.summary, 160);
+  const url = `/projects/${project.slug}`;
+  const title = `${project.title}: ${project.tagline.replace(/\.$/, "")}`;
+  const images = project.preview
+    ? [{ url: project.preview.desktop.src, width: project.preview.desktop.width, height: project.preview.desktop.height, alt: project.preview.alt }]
+    : undefined;
+  return {
+    title,
+    description,
+    keywords: [...project.stack, "caso de estudio", "ForKode"],
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "article", locale: "es_CR", siteName: "ForKode", images },
+    twitter: { card: "summary_large_image", title, description, images: images?.map((i) => i.url) },
+  };
+}
+
+/** Corta un texto en la última palabra completa antes del límite. */
+function clip(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,6 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="mx-auto max-w-4xl px-5 pt-14">
+      <JsonLd data={projectLd(project)} />
       <Link href="/projects" className="font-mono text-sm text-fg-muted hover:text-fg">
         ← Todos los proyectos
       </Link>

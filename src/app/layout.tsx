@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { CommandPalette } from "@/components/command-palette";
 import { Motion } from "@/components/motion";
 import { site } from "@/data/site";
+import { JsonLd, organizationLd } from "@/components/json-ld";
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -23,9 +24,32 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: ${site.slogan}`, template: `%s · ${site.name}` },
-  description: site.description,
-  openGraph: { title: site.name, description: site.description, type: "website", locale: "es_CR" },
+  title: { default: site.seoTitle, template: `%s · ${site.name}` },
+  description: site.seoDescription,
+  applicationName: site.name,
+  authors: [{ name: site.founder.name, url: site.links.linkedin || site.founder.github }],
+  creator: site.founder.name,
+  keywords: [
+    "desarrollo web Costa Rica",
+    "diseño UI/UX Costa Rica",
+    "desarrollador fullstack",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "dashboards a la medida",
+    "ForKode",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: site.seoTitle,
+    description: site.seoDescription,
+    url: "/",
+    siteName: site.name,
+    type: "website",
+    locale: "es_CR",
+  },
+  twitter: { card: "summary_large_image", title: site.seoTitle, description: site.seoDescription },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -57,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Saltar al contenido
         </a>
         <Nav />
+        <JsonLd data={organizationLd()} />
         <main id="contenido">{children}</main>
         <Footer />
         <CommandPalette />
