@@ -50,6 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: site.seoTitle, description: site.seoDescription },
   robots: { index: true, follow: true },
+  verification: { google: "zsS3Hv-6Pmsw-08OMMRIHkpuEsm1avwNsdcvd7iEkjI" },
 };
 
 export const viewport: Viewport = {
