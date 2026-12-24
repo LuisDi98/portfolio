@@ -1,0 +1,19 @@
+{
+  "id": "c506-88213",
+  "zona": "San Rafael (El Fierro, Tres Ríos)",
+  "canton": "La Unión",
+  "precio": 375000,
+  "tope": 340000,
+  "cuartos": 2,
+  "banos": 1,
+  "servicios": "Agua, luz, cable",
+  "portal": "Casa506",
+  "url": "https://www.casa506.example/anuncio/88213",
+  "fotos": [],
+  "publicada": "2026-12-07",
+  "cumple": "80% (Cocina por confirmar)",
+  "ajuste": 7.8,
+  "seguridad": { "nivel": "Intermedia", "confianza": "Media", "homicidiosVsPais": 1.29, "distrito": "San Rafael" },
+  "favorita": { "luis": true, "brenda": false },
+  "contacto": { "estado": "Pendiente", "telefono": null }
+}

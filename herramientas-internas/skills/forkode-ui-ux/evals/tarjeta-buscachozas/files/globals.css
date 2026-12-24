@@ -1,0 +1,62 @@
+:root {
+  /* ForKode Brand Palette */
+  --ink: #0e1d29;
+  --blue: #1172a1;
+  --cyan: #02c2e2;
+  --gray: #c1c2c3;
+  --white: #ffffff;
+
+  /* Light Theme Surfaces & Ink */
+  --canvas: #f3f6f9;
+  --surface: #ffffff;
+  --surface-subtle: #f7fafc;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --table-sticky: #edf4f8;
+  --text: #0e1d29;
+  --muted: #425466;
+  --line: rgba(14, 29, 41, 0.13);
+  --line-strong: rgba(14, 29, 41, 0.28);
+  --wash: rgba(17, 114, 161, 0.08);
+  --wash-strong: rgba(17, 114, 161, 0.14);
+
+  /* Semantic Status Colors */
+  --danger: #dc2626;
+  --danger-ink: #991b1b;
+  --danger-bg: #fef2f2;
+  --danger-border: rgba(220, 38, 38, 0.36);
+  --safe: #16a34a;
+  --safe-ink: #166534;
+  --safe-bg: #f0fdf4;
+  --safe-border: rgba(22, 163, 74, 0.36);
+  --warn: #ca8a04;
+  --warn-ink: #854d0e;
+  --warn-bg: #fefce8;
+  --warn-border: rgba(202, 138, 4, 0.42);
+
+  /* Elevation & Typography */
+  --shadow: 0 4px 20px rgba(14, 29, 41, 0.06);
+  --shadow-hover: 0 12px 30px rgba(14, 29, 41, 0.12);
+  /* Sombra solo para lo que flota sobre la página o sobre una foto */
+  --shadow-float: 0 16px 48px rgba(14, 29, 41, 0.28);
+  --shadow-photo: 0 2px 8px rgba(14, 29, 41, 0.22);
+  --font-display: var(--font-ibm-plex), 'IBM Plex Sans', Arial, sans-serif;
+  --font-ui: var(--font-inter), Inter, Arial, sans-serif;
+  --body: var(--font-ui);
+
+  /* Escala corta (fase 3): cinco tamaños y dos radios para todo el sitio */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --r-control: 8px;
+  --r-card: 14px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --canvas: #0e1d29;
+  --surface: #132736;
+
+/* (resto del archivo omitido para la prueba) */

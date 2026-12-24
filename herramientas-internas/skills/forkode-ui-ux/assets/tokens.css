@@ -1,0 +1,40 @@
+/* Escala base de forkode-ui-ux. Copiala al CSS global si el proyecto no tiene una propia.
+   Cinco tamaños de letra, dos radios y sombras solo para lo que flota. */
+:root {
+  /* Letra: metadatos, secundario, texto, subtítulos y cifras, títulos y precios */
+  --fs-xs: 0.75rem;   /* 12 px */
+  --fs-sm: 0.875rem;  /* 14 px */
+  --fs-md: 1rem;      /* 16 px */
+  --fs-lg: 1.25rem;   /* 20 px */
+  --fs-xl: 1.75rem;   /* 28 px */
+
+  /* Radios: controles (botón, campo, chip) y tarjetas (tarjeta, panel) */
+  --r-control: 8px;
+  --r-card: 14px;
+
+  /* Sombras: --shadow para lo que se levanta un poco (menú abierto);
+     --shadow-float para lo que flota sobre la página (detalle, modal, bandeja);
+     --shadow-photo para texto o controles sobre una foto. El resto lleva borde de 1 px. */
+  --shadow: 0 4px 20px rgba(14, 29, 41, 0.06);
+  --shadow-float: 0 16px 48px rgba(14, 29, 41, 0.28);
+  --shadow-photo: 0 2px 8px rgba(14, 29, 41, 0.22);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-in: 200ms;
+  --dur-out: 170ms;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

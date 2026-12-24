@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tarjeta-buscachozas
+expected_outcome: |
+  PropertyCard.tsx y property-card.css que usan los tokens de BuscaChozas, una sola acción principal, textos en voseo sin restos de máquina, precio en formato es-CR, un estado sin fotos escrito a mano y la seguridad en una frase.
+context:
+  scaffold_script: place-files.sh

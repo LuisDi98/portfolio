@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: blinda-repo
+expected_outcome: |
+  Una copia de mini-repo con pruebas automáticas de texto y de escala que fallan con los componentes y el CSS de entrada, pasan con texto correcto, y una lista de palabras internas en un solo lugar configurable. Los componentes y el CSS no cambian.
+context:
+  scaffold_script: place-files.sh

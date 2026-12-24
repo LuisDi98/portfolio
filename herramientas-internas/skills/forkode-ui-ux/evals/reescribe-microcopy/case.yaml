@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reescribe-microcopy
+expected_outcome: |
+  textos-nuevos.json con las mismas 15 claves, en voseo, sin restos de máquina ni dobles negaciones, con todas las cifras de los originales y una sola acción de contacto que nombra el portal.
+context:
+  scaffold_script: place-files.sh

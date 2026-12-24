@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audita-landing-generica
+expected_outcome: |
+  Una auditoría con nota de 1 a 10, rasgos concretos citados del archivo, plan por fases que empieza por el texto, razones de por qué cada cambio deja de leerse como IA, y la marca de la clienta conservada. No modifica archivos.
+context:
+  scaffold_script: place-files.sh

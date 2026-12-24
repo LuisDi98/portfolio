@@ -1,0 +1,24 @@
+{
+  "voz": "voseo",
+  "monedas": ["₡"],
+  "palabrasInternas": [
+    "zona conexa",
+    "margen flexible",
+    "Orquestador",
+    "Datos técnicos",
+    "Estrictas",
+    "Flexibles ≥",
+    "Quién publica",
+    "Contacto en portal"
+  ],
+  "ignorar": ["__tests__", "node_modules", ".next"],
+  "escala": {
+    "border-radius": [
+      "^0$", "^50%$", "^999px$",
+      "^var\\(--r-(control|card)\\)( var\\(--r-card\\) 0 0)?$",
+      "^calc\\(var\\(--r-card\\) - 1px\\) calc\\(var\\(--r-card\\) - 1px\\) 0 0$",
+      "^0 0 0 7px$"
+    ]
+  },
+  "degradadosPermitidos": 3
+}
